@@ -1,0 +1,72 @@
+/*
+  File: var.scss
+  Path: src/styles/var.scss
+  Route: src/styles/var.scss
+  Description: scss变量 全局通用样式
+  Author: xielin
+  Created Date: 2024-03-06 15:18:55
+  Modified By: xielin
+  Last Modified: 2024-03-06 15:18:59
+  Contact: http://www.seastart.cn
+  版权所有（c）2015-2024杭州风远科技有限公司。保留所有权利。
+  本产品受版权保护，并根据限制复制、分发和反编译的许可证。
+*/
+
+/* 颜色 */
+$color-primary          : #10ae58; // 品牌色
+$color-primary-secondary: #10ae58; // 辅助色
+$color-primary-dark     : #6ea3f8; // dark
+$color-primary-light    : #10ae58; // light
+$color-white            : #ffffff; // 白色
+$color-black            : #000000; // 黑色
+/* 文本颜色 */
+$color-title            : #333333; // 一级信息 标题
+$color-text             : #666666; // 正文内容
+$color-text-secondary   : #999999; // 辅助文字 次要信息
+/* 其他颜色 */
+$color-background       : #f5f5f5; // 页面底色背景
+$color-modal-background : rgba(0, 0, 0, 0.6); // modal 背景
+$color-line             : rgba(0, 0, 0, 0.1); // 分割线
+/* 字体大小 */
+$font-result-title      : 60px; // 结果页大标题
+$font-guide-title       : 52px; // 大标题，引导文案
+$font-tab-title         : 44px; // Tab页标题
+$font-h1-title          : 36px; // 一级标题 导航栏标题 正常按钮文案
+$font-h2-title          : 32px; // 二级标题 列表 输入框文案
+$font-main              : 28px; // 主要内容 提示文字 卡片按钮文案
+$font-crad              : 26px; // 插卡、列表主要内容描述
+$font-secondary         : 24px; // 摘要 次要信息
+$font-label             : 20px; // 标签/角标
+
+
+// 单行省略
+@mixin oneLineDot($width: 100%) {
+  overflow     : hidden;
+  max-width    : $width;
+  text-overflow: ellipsis;
+  white-space  : nowrap;
+}
+
+// 多行省略
+@mixin mulLineDot($line: 2, $width: 100%) {
+  display           : -webkit-box;
+  -webkit-line-clamp: $line;
+  /*指定几行出现省略号*/
+  -webkit-box-orient: vertical;
+  overflow          : hidden;
+  text-overflow     : ellipsis;
+  max-width         : $width;
+}
+
+// 重置按钮样式
+@mixin buttonReset() {
+  border     : none;
+  background : transparent;
+  padding    : 0;
+  line-height: 1.5;
+  font-size  : 28px;
+
+  &::after {
+    content: none;
+  }
+}
